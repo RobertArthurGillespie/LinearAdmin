@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" data-page="calendar">
+	<module href="./src/html/partials/_head.html" locals='{ "pageTitle": "Calendar" }'></module>
+	<body class="sidebar-min">
+		<module href="./src/html/partials/_page-loader.html"></module>
+
+		<module href="./src/html/partials/_nav-bar.html"></module>
+
+		<module href="./src/html/partials/_sidebar.html"></module>
+
+		<div id="content">
+			<module href="./src/html/partials/calendar/_header.html"></module>
+
+			<div class="content-body content-body-column">
+				<module href="./src/html/partials/calendar/_sidebar.html"></module>
+
+				<div id="calendar" class="calendar"></div>
+			</div>
+		</div>
+
+		<module href="./src/html/partials/_script.html"></module>
+	</body>
+</html>

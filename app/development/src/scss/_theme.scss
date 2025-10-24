@@ -1,0 +1,99 @@
+//---------------------------------------------------
+// CSS custom properties for dark/light color mode.
+// Here, the first value is for light mode and the
+// second value is for dark mode.
+//---------------------------------------------------
+$theme-custom-properties: (
+	//
+	// Border
+	"border-50": rgba(115, 186, 226, 0.1) rgba(darken($dark-highlight, 18%), 0.1),
+	"border-100": rgba(115, 186, 226, 0.2) rgba(darken($dark-highlight, 18%), 0.2),
+	"border-200": rgba(115, 186, 226, 0.4) rgba(darken($dark-highlight, 18%), 0.75),
+	"border-300": rgba(115, 186, 226, 0.6) rgba(darken($dark-highlight, 18%), 0.99),
+	"border-orange-blue": rgba($orange, 0.5) rgba($blue, 0.5),
+	//
+	// Action
+	"hover-light-bg": rgba(101, 164, 172, 0.05) rgba($dark-highlight, 0.05),
+	"hover-grd-bg": linear-gradient(to right, rgba(101, 164, 172, 0.125), rgba(101, 164, 172, 0.075))
+		linear-gradient(to right, rgba($dark-highlight, 0.1), rgba($dark-highlight, 0.05)),
+	"hover-bg": rgba(101, 164, 172, 0.1) rgba($dark-highlight, 0.1),
+	"hover-card-bg": rgba($light-highlight, 0.9) rgba($dark-highlight, 0.2),
+	"focus-bg": rgba(101, 164, 172, 0.2) rgba($dark-highlight, 0.2),
+	"active-bg": rgba(101, 164, 172, 0.3) rgba($dark-highlight, 0.75),
+	"active-grd-bg": linear-gradient(to right, rgba(101, 164, 172, 0.25), rgba(101, 164, 172, 0.125))
+		linear-gradient(to right, rgba($dark-highlight, 0.2), rgba($dark-highlight, 0.1)),
+	"active-invert-bg": rgba(62, 114, 139, 0.95) rgba($dark-highlight, 0.95),
+	//
+	// Components
+	"component-bg": rgba($light-highlight, 0.5) rgba($dark-highlight, 0.1),
+	"component-emphasis-bg": rgba($light-highlight, 0.75) rgba(darken($dark-highlight, 27%), 0.75),
+	"component-border-color": rgba($light-highlight, 0.9) rgba($dark-highlight, 0.25),
+	"component-shadow-color": rgba($gray-500, 0.15) rgba($black, 0.15),
+	//
+	// Body
+	"body-bg": #d1e1e0 #021b42,
+	"body-bg-image": url("/src/img/misc/body.jpg") url("/src/img/misc/body-dark.png"),
+	//
+	// Text
+	"text-invert-color": $white $black,
+	"link-active-color": #05a2a1 #0398ff,
+	//
+	// Content
+	"content-body-bg": rgba($light-highlight, 0.2) rgba($dark-highlight, 0.05),
+	"content-body-border-color": rgba($light-highlight, 0.35) rgba($dark-highlight, 0.1),
+	"content-header-stuck-bg": rgba($white, 0.95) rgba(1, 59, 114, 0.975),
+	"content-header-stuck-icon-hover-bg": rgba(101, 164, 172, 0.1) rgba($dark-highlight, 0.25),
+	//
+	// Sidebar
+	"sidebar-mobile-bg": rgba(212, 229, 228, 0.55) rgba(darken($dark-highlight, 40%), 0.75),
+	"sidebar-mobile-border-color": rgba(237, 249, 248, 0.75) rgba($dark-highlight, 0.25),
+	"menu-link-hover-bg": linear-gradient(to right, rgba($light-highlight, 0.85) 0%, rgba($light-highlight, 0.25) 100%)
+		linear-gradient(to right, rgba($dark-highlight, 0.25) 0%, rgba($dark-highlight, 0.05) 100%),
+	"menu-link-hover-shadow": (0 0 0 0.2rem rgba($light-highlight, 0.2)) (0 0 0 0.2rem rgba(2, 36, 74, 0.35)),
+	"menu-sub-bg": linear-gradient(to top, rgba($light-highlight, 0.5) 0%, rgba($light-highlight, 0) 100%)
+		linear-gradient(to top, rgba($dark-highlight, 0.15) 0%, rgba($dark-highlight, 0) 100%),
+	"menu-sub-link-hover-bg": rgba($light-highlight, 0.25) rgba($dark-highlight, 0.075),
+	//
+	// Scrollbar
+	"scrollbar-bg": rgba(97, 165, 186, 0.25) rgba(darken($dark-highlight, 20%), 0.5),
+	"scrollbar-body-thumb-bg": rgba($light-highlight, 0.35) rgba($dark-highlight, 0.15),
+	//
+	// Form
+	"input-border-color": rgba(97, 165, 186, 0.85) darken($dark-highlight, 10%),
+	"input-checked-bg": $gray-800 darken($dark-highlight, 10%),
+	"input-shadow-hover-color": rgba(101, 164, 172, 0.1) rgba($dark-highlight, 0.1),
+	"input-body-border-color": rgba($light-highlight, 0.5) rgba($dark-highlight, 0.15),
+	"input-body-bg": rgba($light-highlight, 0.25) rgba($dark-highlight, 0.075),
+	"input-body-shadow-hover-color": rgba($light-highlight, 0.25) rgba($dark-highlight, 0.075),
+	"switch-thumb-active-bg": $white #002644,
+	//
+	// Icons
+	"body-action-hover-bg": rgba($light-highlight, 0.75) rgba($dark-highlight, 0.25),
+	"body-action-active-bg": rgba($light-highlight, 0.75) rgba($dark-highlight, 0.35),
+	"body-action-invert-hover-bg": var(--#{$prefix}hover-grd-bg) rgba($dark-highlight, 0.35),
+	//
+	// Tooltips
+	"tooltips-bg": $white darken($dark-highlight, 22%),
+	"tooltips-border-color": rgba($white, 0.35) rgba(darken($dark-highlight, 22%), 0.35),
+	//
+	// Buttons
+	"btn-theme-bg": #3e728b rgba($dark-highlight, 0.95),
+	"btn-theme-hover-bg": #386c85 $dark-highlight,
+	"btn-theme-color": #e4f6ff $white,
+
+	// CRM
+	"chart-common-main-fill": $teal $blue,
+	"chart-common-sub-fill": rgba($teal, 0.25) rgba($blue, 0.25),
+	//
+	// Charts and maps
+	"sessions-country-fill": $cyan $blue,
+	"chart-pie-border-color": #f0f5f5 #022654,
+	"map-common-fill": rgba($cyan, 0.25) rgba($blue, 0.25),
+	"map-common-active-fill": darken($cyan, 5%) $blue,
+	//
+	// Loader
+	"placeholder-load-bg": #76b1b1 #0762b7
+);
+
+// Generate color mode custom properties by calling the mixin.
+@include generate-custom-propterties($theme-custom-properties);

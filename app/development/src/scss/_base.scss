@@ -1,0 +1,8 @@
+body {
+	height: 100vh;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	background: var(--#{$prefix}body-bg) var(--#{$prefix}body-bg-image) no-repeat center center fixed;
+	background-size: cover;
+}

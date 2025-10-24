@@ -1,0 +1,316 @@
+#sidebar {
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: $sidebar-width;
+	height: 100%;
+	z-index: $sidebar-z-index;
+	transition: transform 300ms, width 300ms, opacity 300ms, background-color 300ms;
+	will-change: transform, width;
+
+	@include media-breakpoint-down(xl) {
+		background-color: var(--#{$prefix}sidebar-mobile-bg);
+		border-radius: 0 $border-radius-xl $border-radius-xl 0;
+		border-right: 1px solid var(--#{$prefix}sidebar-mobile-border-color);
+		backdrop-filter: blur(0.75rem);
+		transform: translate3d(-100%, 0, 0);
+
+		&.toggled {
+			transform: translate3d(0, 0, 0);
+			box-shadow: $sidebar-shadow;
+
+			#sidebar-close {
+				opacity: 1 !important;
+				pointer-events: auto;
+			}
+		}
+	}
+}
+
+.sidebar-close {
+	position: absolute;
+	right: 0;
+	top: 0;
+	margin-top: 0.5rem;
+	margin-right: -2.5rem;
+	opacity: 0;
+	transition: opacity 200ms;
+	pointer-events: none;
+}
+
+.sidebar-min {
+	#sidebar {
+		[data-simplebar] {
+			.simplebar-scrollbar {
+				display: none !important;
+			}
+		}
+
+		@include media-breakpoint-up(xl) {
+			width: $sidebar-min-bar-width;
+
+			&:hover {
+				width: $sidebar-width;
+				box-shadow: $sidebar-shadow;
+
+				background-color: var(--#{$prefix}sidebar-mobile-bg);
+				border-radius: 0 $border-radius-xl $border-radius-xl 0;
+				border-right: 1px solid var(--#{$prefix}sidebar-mobile-border-color);
+				backdrop-filter: blur(0.75rem);
+			}
+
+			&:not(:hover) {
+				#logo-wordmark {
+					* {
+						display: none;
+					}
+				}
+
+				.menu-title {
+					color: transparent;
+
+					&:before {
+						opacity: 1;
+					}
+				}
+
+				.menu {
+					& > li {
+						& > a {
+							& > span {
+								opacity: 0;
+							}
+						}
+					}
+				}
+
+				.menu-sub {
+					& > a {
+						&:after {
+							opacity: 0;
+						}
+					}
+
+					& > ul {
+						display: none !important;
+					}
+				}
+			}
+		}
+	}
+}
+
+// Menu
+.menu {
+	flex: 1 1 auto;
+	height: 100%;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+
+	& > li {
+		& > a {
+			color: var(--#{$prefix}emphasis-color);
+			display: flex;
+			align-items: center;
+			padding: $nav-link-padding-y $nav-link-padding-x;
+			transition: color 200ms, background-color 200ms;
+			border: 1px solid transparent;
+			position: relative;
+
+			&:before {
+				content: "";
+				position: absolute;
+				left: 0;
+				top: 0;
+				width: 100%;
+				height: 100%;
+				background: var(--#{$prefix}menu-link-hover-bg);
+				transform: scale(0.9);
+				opacity: 0;
+				transform-origin: center;
+				border-radius: $border-radius-pill;
+				z-index: -1;
+				transition: transform 300ms, opacity 300ms;
+				box-shadow: var(--#{$prefix}menu-link-hover-shadow);
+			}
+
+			& > .ph {
+				font-size: 1.1rem;
+				margin: 0 0.7rem 0 -0.1rem;
+				flex-shrink: 0;
+			}
+
+			& > span {
+				opacity: 1;
+				transition: opacity 300ms;
+			}
+		}
+
+		&:not(.active):not(.menu-title) {
+			&:hover {
+				& > a {
+					&::before {
+						opacity: 1;
+						transform: scale(1);
+					}
+				}
+			}
+		}
+
+		&.active {
+			& > a {
+				color: var(--#{$prefix}link-active-color);
+			}
+
+			& > ul {
+				display: block;
+			}
+		}
+
+		&.opened {
+			& > a {
+				&:after {
+					transform: rotate(90deg);
+				}
+
+				&:before {
+					opacity: 1;
+					transform: scale(1);
+				}
+			}
+
+			& > ul {
+				margin-bottom: 0.5rem;
+			}
+		}
+	}
+}
+
+.menu > li,
+.menu-sub > ul > li {
+	& > a {
+		white-space: nowrap;
+	}
+}
+
+.menu-title {
+	font-size: $font-size-sm;
+	white-space: nowrap;
+	line-height: 100%;
+	position: relative;
+	margin: 0 0 0.5rem 0.7rem;
+	color: var(--#{$prefix}secondary-color);
+	transition: color 300ms;
+
+	&:not(:first-child) {
+		margin-top: 1.5rem;
+	}
+
+	@include media-breakpoint-up(xl) {
+		&:before {
+			content: "...";
+			position: absolute;
+			left: 0;
+			bottom: 0.2rem;
+			font-size: 1.25rem;
+			line-height: 100%;
+			opacity: 0;
+			transition: opacity 300ms;
+			color: $body-secondary-color;
+		}
+	}
+}
+
+.menu-sub {
+	& > a {
+		position: relative;
+
+		&:after {
+			opacity: 1;
+			@include font-icon("\e9ff", $font-size-xs);
+			position: absolute;
+			right: 0.65rem;
+			top: 0.6rem;
+			transition: transform 300ms, opacity 300ms;
+			pointer-events: none;
+			font-weight: $font-weight-bold;
+			-webkit-text-fill-color: currentColor;
+		}
+	}
+
+	& > ul {
+		padding: 0 0.8rem;
+		list-style: none;
+		overflow: hidden;
+		border-radius: 0 0 $border-radius-lg $border-radius-lg;
+		display: none;
+		margin: 0 1rem;
+		will-change: height, opacity;
+		transition: height 300ms, opacity 400ms;
+		background: var(--#{$prefix}menu-sub-bg);
+
+		& > li {
+			& > a {
+				font-size: $font-size-sm;
+				display: block;
+				padding: 0.25rem 0.75rem;
+				color: var(--#{$prefix}emphasis-color);
+				transition: background-color 300ms;
+				border-radius: $border-radius-pill;
+
+				&:not(.active) {
+					&:hover {
+						background-color: var(--#{$prefix}menu-sub-link-hover-bg);
+					}
+				}
+
+				&.active {
+					background: linear-gradient(to right, #076dd2 0%, #09d494 100%);
+					-webkit-background-clip: text;
+					-webkit-text-fill-color: transparent;
+				}
+			}
+
+			&:first-child {
+				padding-top: 0.5rem;
+			}
+
+			&:last-child {
+				padding-bottom: 0.5rem;
+			}
+		}
+	}
+}
+
+// Sidebar list
+// Secondary sidebar in 2 and 3 column layouts
+// e.g contacts, messages, file manager, etc
+#sidebar-secondary {
+	@include media-breakpoint-down(xl) {
+		will-change: transform, opacity;
+		position: fixed;
+		left: 0;
+		top: 0;
+		height: 100%;
+		z-index: $sidebar-z-index;
+		background-color: var(--#{$prefix}sidebar-mobile-bg);
+		backdrop-filter: blur(0.75rem);
+		border-radius: 0 $border-radius-xl $border-radius-xl 0;
+		border-right: 1px solid var(--#{$prefix}sidebar-mobile-border-color);
+		transform: translate3d(-100%, 0, 0);
+		transition: transform 300ms, opacity 300ms;
+		opacity: 0;
+
+		&.toggled {
+			transform: translate3d(0, 0, 0);
+			opacity: 1;
+			box-shadow: $sidebar-shadow;
+
+			.sidebar-close {
+				opacity: 1 !important;
+				pointer-events: auto;
+			}
+		}
+	}
+}

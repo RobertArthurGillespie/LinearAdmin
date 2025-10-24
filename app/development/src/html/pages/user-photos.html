@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-page="user-photos">
+	<module href="./src/html/partials/_head.html" locals='{ "pageTitle": "User Photos" }'></module>
+
+	<body>
+		<module href="./src/html/partials/_page-loader.html"></module>
+
+		<module href="./src/html/partials/_nav-bar.html"></module>
+
+		<module href="./src/html/partials/_sidebar.html"></module>
+
+		<div id="content">
+			<div class="header">
+				<module href="./src/html/partials/_sidebar-toggle.html"></module>
+
+				<h2 class="fs-5 text-body-emphasis m-0">User Photos</h2>
+
+				<nav aria-label="breadcrumb" class="ms-8 d-none d-sm-flex">
+					<ol class="breadcrumb">
+						<li class="breadcrumb-item"><a href="#">Application Views</a></li>
+						<li class="breadcrumb-item"><a href="#">User</a></li>
+						<li class="breadcrumb-item active" aria-current="page">Photos</li>
+					</ol>
+				</nav>
+
+				<div class="d-flex gap-1 ms-auto">
+					<a href="" class="icon icon-subtle ph ph-arrow-clockwise"></a>
+					<a href="" class="icon icon-subtle ph ph-gear"></a>
+				</div>
+			</div>
+
+			<div class="content-body mw-1200 w-100 mx-auto" data-simplebar>
+				<div class="card mb-2">
+					<module
+						href="./src/html/partials/user/_cover.html"
+						locals='{
+						"aboutActive": "",
+						"timelineActive": "",
+						"connectionsActive": "",
+						"photosActive": "active"
+					}'
+					></module>
+
+					<nav class="nav nav-pills nav-scroll fs-7 p-2 border-top border-50">
+						<a class="nav-link active" href="#">All Photos</a>
+						<a class="nav-link" href="#">Uploaded</a>
+						<a class="nav-link" href="#">Videos</a>
+						<a class="nav-link" href="#">Albums</a>
+						<a class="nav-link" href="#">GIFs</a>
+						<a class="nav-link ms-auto d-none d-md-block" href="#">Add Photos/Videos</a>
+					</nav>
+				</div>
+
+				<div id="user-photos" class="grid gap-2"></div>
+			</div>
+		</div>
+
+		<module href="./src/html/partials/_script.html"></module>
+	</body>
+</html>

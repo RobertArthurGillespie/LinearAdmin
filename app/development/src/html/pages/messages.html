@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" data-page="messages">
+	<module href="./src/html/partials/_head.html" locals='{ "pageTitle": "Messages" }'></module>
+	<body class="sidebar-min">
+		<module href="./src/html/partials/_page-loader.html"></module>
+
+		<module href="./src/html/partials/_nav-bar.html"></module>
+
+		<module href="./src/html/partials/_sidebar.html"></module>
+
+		<div id="content">
+			<module href="./src/html/partials/messages/_header.html"></module>
+
+			<div class="content-body content-body-column">
+				<module href="./src/html/partials/messages/_sidebar.html"></module>
+
+				<div class="d-flex flex-column w-100 overflow-hidden h-100">
+					<div class="flex-grow-1" data-simplebar>
+						<module href="./src/html/partials/messages/_content-header.html"></module>
+						<div class="px-4" id="conversation"></div>
+					</div>
+
+					<div class="quill card">
+						<div class="quill-inner"></div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<module href="./src/html/partials/messages/_channel-info.html"></module>
+
+		<module href="./src/html/partials/_script.html"></module>
+	</body>
+</html>

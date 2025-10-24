@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-page="user-connections">
+	<module href="./src/html/partials/_head.html" locals='{ "pageTitle": "User Connections" }'></module>
+
+	<body>
+		<module href="./src/html/partials/_page-loader.html"></module>
+
+		<module href="./src/html/partials/_nav-bar.html"></module>
+
+		<module href="./src/html/partials/_sidebar.html"></module>
+
+		<div id="content">
+			<div class="header">
+				<module href="./src/html/partials/_sidebar-toggle.html"></module>
+
+				<h2 class="fs-5 text-body-emphasis m-0">User Connections</h2>
+
+				<div class="content-search ms-10 d-none d-lg-flex">
+					<i class="ph ph-magnifying-glass fs-5"></i>
+					<input type="text" class="form-control" placeholder="Search Connections..." />
+				</div>
+
+				<div class="d-flex gap-1 ms-auto">
+					<a href="" class="icon icon-subtle ph ph-arrow-clockwise"></a>
+					<a href="" class="icon icon-subtle ph ph-gear"></a>
+				</div>
+			</div>
+
+			<div class="content-body mw-1200 w-100 mx-auto" data-simplebar>
+				<div class="card mb-2">
+					<module
+						href="./src/html/partials/user/_cover.html"
+						locals='{
+							"aboutActive": "",
+							"timelineActive": "",
+							"connectionsActive": "active",
+							"photosActive": ""
+						}'
+					></module>
+
+					<nav class="nav nav-pills nav-scroll fs-7 p-2 border-top border-50">
+						<a class="nav-link active" href="#">All Connections</a>
+						<a class="nav-link" href="#">Work</a>
+						<a class="nav-link" href="#">College</a>
+						<a class="nav-link" href="#">Current City</a>
+						<a class="nav-link" href="#">Following</a>
+						<a class="nav-link ms-auto d-none d-md-block" href="#">Requests</a>
+						<a class="nav-link d-none d-md-block" href="#">Find Connections</a>
+					</nav>
+				</div>
+
+				<div id="user-connections" class="grid gap-2"></div>
+			</div>
+		</div>
+
+		<module href="./src/html/partials/_script.html"></module>
+	</body>
+</html>

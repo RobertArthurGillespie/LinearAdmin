@@ -1,0 +1,45 @@
+.card {
+	.card {
+		&::before {
+			content: "";
+			inset: 0;
+			position: absolute;
+			z-index: -1;
+			backdrop-filter: blur(0.75rem);
+			background-color: var(--#{$prefix}card-bg);
+			border-radius: $border-radius;
+			border: 1px solid var(--#{$prefix}component-border-color);
+		}
+	}
+}
+
+.card-title {
+	font-weight: $font-weight-medium;
+	margin-top: -0.1rem;
+
+	&:not([class*="fs-"]) {
+		font-size: $font-size-base;
+	}
+}
+
+.card-subtitle {
+	font-weight: normal;
+	color: var(--#{$prefix}body-color);
+	line-height: 1.5;
+	font-size: $font-size-base;
+}
+
+.card-header {
+	.card-header-pills {
+		gap: 1px;
+		margin-left: -0.5rem;
+	}
+}
+
+.card-hover {
+	transition: background-color 300ms;
+
+	&:hover {
+		background-color: var(--#{$prefix}hover-card-bg);
+	}
+}

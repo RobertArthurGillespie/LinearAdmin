@@ -1,0 +1,37 @@
+@import "../../variables";
+
+//-------------------------------------------------------
+// Body
+//-------------------------------------------------------
+$body-bg-dark: #023460;
+$body-color-dark: #9fd4ff;
+$body-emphasis-color-dark: #b9dfff;
+$body-secondary-color-dark: #4f8dc1;
+$body-tertiary-color-dark: #256aa2;
+
+//-------------------------------------------------------
+// Border
+//-------------------------------------------------------
+$border-color-dark: var(--#{$prefix}border-100);
+
+//-------------------------------------------------------
+// Colors
+//-------------------------------------------------------
+$danger-text-emphasis-dark: darken($red, 2%);
+$success-text-emphasis-dark: darken($green, 2%);
+$warning-text-emphasis-dark: darken($orange, 2%);
+$info-text-emphasis-dark: darken($cyan, 2%);
+$primary-text-emphasis-dark: darken($blue, 1%);
+
+$primary-bg-subtle-dark: rgba(0, 52, 122, 0.769);
+$secondary-bg-subtle-dark: rgba(25, 62, 101, 0.839);
+$success-bg-subtle-dark: rgba(0, 91, 61, 0.612);
+$info-bg-subtle-dark: rgba(13, 85, 95, 0.62);
+$warning-bg-subtle-dark: rgba(122, 81, 0, 0.612);
+$danger-bg-subtle-dark: rgba(103, 34, 34, 0.722);
+$light-bg-subtle-dark: rgba($dark-highlight, 0.1);
+$dark-bg-subtle-dark: rgba(5, 22, 38, 0.839);
+
+$dark-text-emphasis-dark: $body-emphasis-color-dark;
+$light-text-emphasis-dark: $body-color-dark;
+$secondary-text-emphasis-dark: $body-color-dark;

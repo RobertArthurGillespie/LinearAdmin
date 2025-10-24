@@ -1,0 +1,6 @@
+.pre {
+	background-color: var(--#{$prefix}hover-bg);
+	border-radius: $border-radius;
+	padding: $content-padding;
+	color: var(--#{$prefix}emphasis-color);
+}

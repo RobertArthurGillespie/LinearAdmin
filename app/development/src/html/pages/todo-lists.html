@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en" data-page="todo-lists">
+	<module href="./src/html/partials/_head.html" locals='{ "pageTitle": "Todo Lists" }'></module>
+	<body class="sidebar-min">
+		<module href="./src/html/partials/_page-loader.html"></module>
+
+		<module href="./src/html/partials/_nav-bar.html"></module>
+
+		<module href="./src/html/partials/_sidebar.html"></module>
+
+		<div id="content">
+			<module href="./src/html/partials/todo-lists/_header.html"></module>
+
+			<div class="content-body content-body-column">
+				<module href="./src/html/partials/todo-lists/_sidebar.html"></module>
+
+				<div class="" data-simplebar>
+					<module href="./src/html/partials/todo-lists/_content-header.html"></module>
+
+					<div class="mw-1d200 mx-auto" id="todo-lists"></div>
+				</div>
+			</div>
+		</div>
+
+		<module href="./src/html/partials/todo-lists/_details.html"></module>
+
+		<module href="./src/html/partials/_script.html"></module>
+	</body>
+</html>

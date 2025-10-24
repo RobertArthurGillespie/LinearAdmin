@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-page="sample-pages-team">
+	<module href="./src/html/partials/_head.html" locals='{ "pageTitle": "Teams" }'></module>
+	<body>
+		<module href="./src/html/partials/_page-loader.html"></module>
+
+		<module href="./src/html/partials/_nav-bar.html"></module>
+
+		<module href="./src/html/partials/_sidebar.html"></module>
+
+		<div id="content">
+			<div class="header">
+				<module href="./src/html/partials/_sidebar-toggle.html"></module>
+
+				<h2 class="fs-5 text-body-emphasis m-0">Teams and Members</h2>
+
+				<div class="content-search ms-10 d-none d-lg-flex">
+					<i class="ph ph-magnifying-glass fs-5"></i>
+					<input type="text" class="form-control" placeholder="Search Teams..." />
+				</div>
+
+				<i class="ms-auto"></i>
+
+				<div class="d-flex me-3 gap-1">
+					<a href="" class="icon ph ph-info d-none d-sm-flex"></a>
+					<a href="" class="icon ph ph-gear d-none d-sm-flex"></a>
+					<a href="" class="icon ph ph-dots-three-circle"></a>
+				</div>
+
+				<button type="button" class="btn btn-highlight">
+					<i class="ph ph-user-plus"></i>
+					Create
+					<span class="ms-1 d-none d-sm-block">Team</span>
+				</button>
+			</div>
+
+			<div class="content-body" data-simplebar>
+				<div id="teams" class="grid gap-2"></div>
+			</div>
+		</div>
+
+		<module href="./src/html/partials/_script.html"></module>
+	</body>
+</html>
